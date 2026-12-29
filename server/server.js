@@ -14,8 +14,6 @@ dotenv.config();
 const app = express();
 const PgSession = connectPgSimple(session);
 
-import cors from 'cors';
-
 app.use(
   cors({
     origin: process.env.CLIENT_URL,
