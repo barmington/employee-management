@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router';
+import { API_URL } from '..config.js';
 
 function Employee() {
   const [staff, setStaff] = useState([]);
@@ -34,7 +35,7 @@ function Employee() {
     if (!window.confirm('Delete this employee?')) return;
 
     try {
-      const res = await fetch(`http://localhost:3000/api/employee/${id}`, {
+      const res = await fetch(`${API_URL}/api/employee/${id}`, {
         method: 'DELETE',
         credentials: 'include',
       });
@@ -49,7 +50,7 @@ function Employee() {
   useEffect(() => {
     const fetchEmployee = async () => {
       try {
-        const res = await fetch('http://localhost:3000/api/employee', {
+        const res = await fetch(`${API_URL}/api/employee`, {
           credentials: 'include',
         });
         const data = await res.json();

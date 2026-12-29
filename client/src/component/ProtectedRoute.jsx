@@ -1,21 +1,22 @@
 import { useEffect, useState } from 'react';
 import { Navigate, Outlet, useNavigate } from 'react-router';
+import { API_URL } from '../config';
 
-const API = 'http://localhost:3000/api/auth';
+// const API = 'http://localhost:3000/api/auth';
 
 function ProtectedRoute() {
   const [auth, setAuth] = useState('checking');
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch(`${API}/me`, { credentials: 'include' })
+    fetch(`${API_URL}/api/auth/me`, { credentials: 'include' })
       .then(res => setAuth(res.ok ? 'yes' : 'no'))
       .catch(() => setAuth('no'));
   }, []);
 
   async function logout() {
     try {
-      const res = await fetch(`${API}/logout`, {
+      const res = await fetch(`${API_URL}/api/auth/logout`, {
         method: 'POST',
         credentials: 'include',
       });

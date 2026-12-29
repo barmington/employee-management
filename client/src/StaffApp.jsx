@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import '@fontsource-variable/inter';
 import './style.css';
+import { API_URL } from './config.js';
 
 const statuses = ['Active', 'Inactive', 'On Leave', 'Terminated'];
 const fields = {
@@ -37,7 +38,7 @@ const fields = {
   employeeStatus: 'Employment status',
 };
 async function api(path, method = 'GET', body) {
-  const response = await fetch('http://localhost:3000/api/' + path, {
+  const response = await fetch(`${API_URL}/api/` + path, {
     credentials: 'include',
     cache: 'no-store',
     method,

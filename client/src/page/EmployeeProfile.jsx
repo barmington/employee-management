@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router';
+import { API_URL } from './config.js';
 
-function SinguleEmployee() {
+function EmployeeProfile() {
   const [empById, setEmpById] = useState();
   const { id } = useParams();
 
   useEffect(() => {
     async function fetchEmpById() {
       try {
-        const res = await fetch(`http://localhost:3000/api/employee/${id}`, {
+        const res = await fetch(`${API_URL}/api/employee/${id}`, {
           credentials: 'include',
         });
 
@@ -38,4 +39,4 @@ function SinguleEmployee() {
   );
 }
 
-export default SinguleEmployee;
+export default EmployeeProfile;

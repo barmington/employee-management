@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router';
+import { API_URL } from '../config.js';
 
 const departments = [
   'Human Resources',
@@ -16,12 +17,14 @@ function EditEmployee() {
   const navigate = useNavigate();
   const [employee, setEmployee] = useState(null);
   const [error, setError] = useState('');
-  const url = `http://localhost:3000/api/employee/${id}`;
+  // const url = `http://localhost:3000/api/employee/${id}`;
 
   useEffect(() => {
     async function load() {
       try {
-        const res = await fetch(url, { credentials: 'include' });
+        const res = await fetch(`${API_URL}/api/employee/${id}`, {
+          credentials: 'include',
+        });
         const data = await res.json();
 
         if (!res.ok || !data.employee) {
@@ -35,7 +38,7 @@ function EditEmployee() {
     }
 
     load();
-  }, [url]);
+  }, [id]);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -47,7 +50,7 @@ function EditEmployee() {
     setError('');
 
     try {
-      const res = await fetch(url, {
+      const res = await fetch(`${API_URL}/api/employee/${id}`, {
         method: 'PUT',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },

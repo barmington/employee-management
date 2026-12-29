@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router';
+import { API_URL } from '../config.js';
 
 const departments = [
   'Human Resources',
@@ -27,7 +28,7 @@ function Dashboard() {
   useEffect(() => {
     async function fetchStaff() {
       try {
-        const res = await fetch('http://localhost:3000/api/employee', {
+        const res = await fetch(`${API_URL}/api/employee`, {
           credentials: 'include',
         });
         const data = await res.json();

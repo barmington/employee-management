@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { API_URL } from '..config.js';
 
 function EmployeeForm() {
   const navigate = useNavigate();
@@ -29,7 +30,7 @@ function EmployeeForm() {
     if (!employee) return; //
 
     try {
-      const res = await fetch('http://localhost:3000/api/employee', {
+      const res = await fetch(`${API_URL}/api/employee`, {
         method: 'POST',
         credentials: 'include',
         headers: {
@@ -45,8 +46,6 @@ function EmployeeForm() {
       if (!res.ok) {
         throw new Error(result.message || 'Failed to create activity');
       }
-
-      //   setEmployee(prev => [...prev, result.todo]);
 
       setEmployee({
         fullName: '',
