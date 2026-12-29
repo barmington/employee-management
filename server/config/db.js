@@ -10,7 +10,7 @@ console.log('DB settings present:', {
   password: Boolean(process.env.DB_PASSWORD),
   database: Boolean(process.env.DB_NAME),
 });
-
+console.log('DB_HOST is:', JSON.stringify(process.env.DB_HOST));
 const pool = new Pool({
   host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT),
