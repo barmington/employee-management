@@ -4,8 +4,7 @@ import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
 import cors from 'cors';
 import dotenv from 'dotenv';
-
-import pool from './config/db.js'; //Set up db.js to stop error
+import pool from './config/db.js';
 import authRouter from './routes/auth.js';
 import employeeRouter from './routes/employeeRoute.js';
 import { adminAuth } from './middleware/adminAuth.js';
@@ -15,37 +14,42 @@ dotenv.config();
 const app = express();
 const PgSession = connectPgSimple(session);
 
+import cors from 'cors';
+
 app.use(
   cors({
-    origin: 'http://localhost:5173',
+    origin: process.env.CLIENT_URL,
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
   }),
 );
 
 app.use(express.json());
 
+const isProduction = process.env.NODE_ENV === 'production';
+
+app.set('trust proxy', 1);
+
 app.use(
   session({
     store: new PgSession({
       pool,
-      tableName: 'user_sessions',
       createTableIfMissing: true,
     }),
 
-    name: 'sid',
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
 
     cookie: {
       httpOnly: true,
-      secure: false,
-      sameSite: 'lax',
+      secure: isProduction,
+      sameSite: isProduction ? 'none' : 'lax',
       maxAge: 1000 * 60 * 60 * 24,
     },
   }),
 );
-
 app.use('/api/auth', authRouter);
 app.use('/api/employee', adminAuth, employeeRouter);
 
