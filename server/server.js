@@ -51,6 +51,6 @@ app.use(
 app.use('/api/auth', authRouter);
 app.use('/api/employee', adminAuth, employeeRouter);
 
-app.listen(process.env.PORT, () => {
+app.listen(process.env.PORT, '0.0.0.0', () => {
   console.log(`Server running on port ${process.env.PORT}`);
 });
