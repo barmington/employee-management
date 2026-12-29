@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { API_URL } from '..config.js';
+import { API_URL } from '../config.js';
 
 function Login() {
   const [email, setEmail] = useState('');

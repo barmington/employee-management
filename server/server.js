@@ -1,4 +1,6 @@
 import './dashboard.js';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
@@ -17,10 +19,22 @@ const PgSession = connectPgSimple(session);
 app.use(
   cors({
     origin: process.env.CLIENT_URL,
-    credentials: true,
     origin: ['https://barmington.github.io', 'http://localhost:5173'],
+    credentials: true,
   }),
 );
+
+//...............................................
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const dist = path.join(__dirname, '../client/dist');
+
+app.use(express.static(dist));
+
+app.use((req, res, next) => {
+  if (req.method !== 'GET' || req.path.startsWith('/api')) return next();
+  res.sendFile(path.join(dist, 'index.html'));
+});
+//...............................................
 
 app.use(express.json());
 
