@@ -49,6 +49,7 @@ app.use(
   }),
 );
 app.use('/api/auth', authRouter);
+app.use('/api/health', authRouter);
 app.use('/api/employee', adminAuth, employeeRouter);
 
 app.listen(process.env.PORT, '0.0.0.0', () => {
